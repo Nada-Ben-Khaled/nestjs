@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Alert Socket.IO Employee</title>
+    <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+    <style>
+      .alert {
+        display: block;
+        background: #ff4d4d;
+        color: white;
+        padding: 15px;
+        border-radius: 5px;
+        font-weight: bold;
+        text-align: center;
+        margin-top: 20px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <h2>Figure 9 : Alert Socket.IO Employee</h2>
+
+    <div id="alert" class="alert"></div>
+
+    <script>
+      const socket = io('http://localhost:3000');
+
+      // écouter l’événement "message" envoyé par ton Gateway
+      socket.on('message', (payload) => {
+        const alertBox = document.getElementById('alert');
+        alertBox.innerText = payload; // ici payload = 'Hello aaaaaaaa!'
+      });
+
+      // exemple pour envoyer un message au serveur
+      socket.emit('message', 'Salut serveur!');
+    </script>
+  </body>
+</html>
